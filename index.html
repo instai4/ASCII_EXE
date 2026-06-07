@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII.ART — Image to ASCII Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="ascii.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-dot"></div>
+            ASCII<span>.</span>ART
+        </div>
+        <div class="header-tag">v1.0 — by instai4</div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <h1 class="hero-title">
+            Turn any image<br>
+            into <span class="accent">ASCII</span><br>
+            <span class="accent2">art</span>.
+        </h1>
+        <p class="hero-sub">
+            Upload a photo. Tweak the settings.<br>
+            Get terminal-ready ASCII art — colored or classic.<br>
+            Free. No sign-up. No server. 100% in your browser.
+        </p>
+    </section>
+
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div>
+                <div class="section-label">01 — Upload</div>
+                <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                    <input type="file" id="file-input" accept="image/*">
+                    <span class="drop-icon">⬆</span>
+                    <div class="drop-title">Drop image here</div>
+                    <div class="drop-sub">PNG · JPG · GIF · WebP · SVG</div>
+                    <div class="thumb-preview" id="thumb-preview">
+                        <img id="thumb-img" src="" alt="preview">
+                    </div>
+                </div>
+                <button class="btn btn-ghost" id="webcam-btn" onclick="toggleWebcam()"
+                    style="width: 100%; margin-top: 10px; justify-content: center; gap: 8px;">
+                    📷 Start Webcam
+                </button>
+            </div>
+
+            <div>
+                <div class="section-label">02 — Dimensions</div>
+                <div class="ctrl">
+                    <div class="ctrl-header">
+                        <span class="ctrl-label">Width (chars)</span>
+                        <span class="ctrl-val" id="width-val">100</span>
+                    </div>
+                    <input type="range" id="width-slider" min="40" max="240" value="100" step="5">
+                </div>
+                <div class="ctrl">
+                    <div class="ctrl-header">
+                        <span class="ctrl-label">Contrast</span>
+                        <span class="ctrl-val" id="contrast-val">1.0×</span>
+                    </div>
+                    <input type="range" id="contrast-slider" min="0.5" max="3" value="1" step="0.1">
+                </div>
+                <div class="ctrl">
+                    <div class="ctrl-header">
+                        <span class="ctrl-label">Brightness</span>
+                        <span class="ctrl-val" id="bright-val">1.0×</span>
+                    </div>
+                    <input type="range" id="bright-slider" min="0.5" max="2" value="1" step="0.1">
+                </div>
+            </div>
+
+            <div>
+                <div class="section-label">03 — Character Set</div>
+                <div class="tags" id="charset-tags">
+                    <button class="tag active" data-set="standard">Standard</button>
+                    <button class="tag" data-set="blocks">Blocks ░▒▓█</button>
+                    <button class="tag" data-set="minimal">Minimal</button>
+                    <button class="tag" data-set="dense">Ultra-dense</button>
+                    <button class="tag" data-set="numbers">Numbers</button>
+                    <button class="tag" data-set="braille">Braille</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-label">04 — Color Mode</div>
+                <div class="tags" id="color-tags">
+                    <button class="tag active" data-color="mono">Mono</button>
+                    <button class="tag" data-color="color">Full color</button>
+                    <button class="tag" data-color="invert">Inverted</button>
+                    <button class="tag" data-color="green">Matrix</button>
+                    <button class="tag" data-color="amber">Amber</button>
+                    <button class="tag" data-color="cyan">Cyan</button>
+                    <button class="tag" data-color="pink">Pink</button>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="renderASCII()" id="render-btn" disabled>▶ Generate</button>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-ghost" onclick="copyText()" id="copy-btn" style="flex:1;">⎘ Copy text</button>
+                <button class="btn btn-ghost" onclick="copyHtml()" id="copy-html-btn" style="flex:1;">⎘ Copy
+                    HTML</button>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-ghost" onclick="downloadTxt()" style="flex:1;">↓ .txt</button>
+                <button class="btn btn-accent2" onclick="downloadPng()" style="flex:1;">↓ .png</button>
+            </div>
+
+        </aside>
+
+        <!-- OUTPUT -->
+        <main class="output-panel">
+            <div class="output-toolbar">
+                <div class="output-info" id="output-info">
+                    Upload an image to begin —
+                </div>
+                <button class="btn btn-ghost" onclick="toggleSplitView()" id="split-btn" style="padding:6px 12px;"
+                    disabled>Split View</button>
+                <button class="btn btn-ghost" onclick="toggleTheme()" id="theme-btn" style="padding:6px 12px;">☼ Light
+                    Preview</button>
+                <button class="btn btn-ghost" onclick="zoomIn()" style="width:36px;padding:6px;">+</button>
+                <button class="btn btn-ghost" onclick="zoomOut()" style="width:36px;padding:6px;">−</button>
+                <button class="btn btn-ghost" onclick="resetZoom()" style="padding:6px 10px;">Reset</button>
+            </div>
+
+            <div class="output-wrap" id="output-wrap">
+                <div class="empty-state" id="empty-state">
+                    <pre class="empty-art">
+ ___   ___   ___   ___ 
+|   | |   | |   | |   |
+|___| |___| |___| |___|
+  |     |     |     |  
+  drop  an    img   ↑  
+                    </pre>
+                    <div class="empty-label">Awaiting image...</div>
+                </div>
+                <div id="viewer-container">
+                    <div id="ascii-output"></div>
+                    <div id="split-overlay" style="display: none;">
+                        <div id="split-image-container">
+                            <img id="split-img" src="" alt="split preview">
+                            <video id="split-video" autoplay playsinline muted></video>
+                        </div>
+                        <div id="split-handle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="stats-bar">
+                <div class="stat">Chars: <span id="stat-chars">—</span></div>
+                <div class="stat">Lines: <span id="stat-lines">—</span></div>
+                <div class="stat">Size: <span id="stat-size">—</span></div>
+                <div class="stat">Mode: <span id="stat-mode">—</span></div>
+                <div class="stat">Set: <span id="stat-set">—</span></div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-text">
+            Built by <a href="https://github.com/instai4" target="_blank">instai4</a> ·
+            Open source · No data leaves your browser
+        </div>
+        <div class="footer-links">
+            <a href="https://github.com/instai4" target="_blank">GitHub</a>
+            <a href="https://instai4.github.io/PORT-FOLIO/" target="_blank">Portfolio</a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <canvas id="canvas"></canvas>
+    <canvas id="png-canvas"></canvas>
+    <video id="webcam-video" autoplay playsinline muted style="display:none;"></video>
+
+    <script src="ascii.js"></script>
+</body>
+
+</html>
